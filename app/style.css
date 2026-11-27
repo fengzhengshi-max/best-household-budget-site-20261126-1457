@@ -1,0 +1,144 @@
+/* Hearth & Ledger — one palette, dense readable tables, no hero.
+   paper #faf8f3 · ink #1c1917 · deep green #14532d · sage #dcfce7
+   amber #b45309 · red #b91c1c · muted #78716c */
+
+:root {
+  --paper: #faf8f3;
+  --ink: #1c1917;
+  --green: #14532d;
+  --sage: #dcfce7;
+  --sage-deep: #bbf7d0;
+  --amber: #b45309;
+  --red: #b91c1c;
+  --muted: #78716c;
+  --line: #e7e5e4;
+  --card: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+a { color: var(--green); }
+a:hover { text-decoration-thickness: 2px; }
+
+h1, h2, h3 { line-height: 1.25; }
+h2 { font-size: 1.35rem; margin: 2.2rem 0 0.6rem; border-bottom: 2px solid var(--green); padding-bottom: 0.35rem; }
+h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+.big { font-size: 1.9rem; font-weight: 700; margin: 0.2rem 0; font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+th.num { text-align: right; }
+
+/* masthead */
+.masthead { background: var(--green); color: #f0fdf4; padding: 1.4rem 0 0; }
+.masthead a { color: #f0fdf4; text-decoration: none; }
+.brand { font-size: 1.7rem; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+.tagline { margin: 0.15rem 0 0; color: var(--sage); font-size: 0.95rem; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 1rem; }
+.masthead nav a {
+  padding: 0.55rem 0.9rem; border-radius: 8px 8px 0 0; font-weight: 600; font-size: 0.95rem;
+  color: var(--sage); border-bottom: 3px solid transparent;
+}
+.masthead nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.masthead nav a.active { background: var(--paper); color: var(--green); border-bottom-color: var(--paper); }
+
+/* lede + cards */
+.lede { padding: 0.4rem 0 0.2rem; }
+.lede h2 { border-bottom: none; font-size: 1.6rem; margin-bottom: 0.4rem; }
+.lede p { max-width: 72ch; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 1rem 0; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+.card p { margin: 0.2rem 0; }
+.rule { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+
+.bar { height: 10px; background: #e7e5e4; border-radius: 5px; overflow: hidden; margin: 0.5rem 0; }
+.bar > span { display: block; height: 100%; border-radius: 5px; }
+.fill-ok { background: var(--green); }
+.fill-warn { background: var(--amber); }
+.fill-needs { background: var(--green); }
+
+/* tables */
+.tablewrap { overflow-x: auto; margin: 0.6rem 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 640px; }
+th, td { padding: 0.55rem 0.75rem; text-align: left; border-bottom: 1px solid var(--line); }
+thead th { background: var(--sage); color: var(--green); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+tbody tr:hover { background: #f5f5f4; }
+tfoot td { font-weight: 700; background: #f5f5f4; }
+.barcell { min-width: 110px; }
+.barcell .bar { margin: 0; }
+
+.diff { font-weight: 600; white-space: nowrap; }
+.diff.over { color: var(--red); }
+.diff.under { color: var(--green); }
+.diff.even { color: var(--muted); }
+
+/* filters + forms */
+.filters { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin: 1rem 0; }
+.filters label { font-weight: 600; font-size: 0.9rem; display: grid; gap: 4px; }
+.filters p { margin: 0 0 0.4rem; }
+input, select {
+  font: inherit; padding: 0.45rem 0.6rem; border: 1px solid #d6d3d1; border-radius: 8px;
+  background: #fff; color: var(--ink); max-width: 100%;
+}
+input[type="number"] { width: 110px; text-align: right; font-variant-numeric: tabular-nums; }
+input[type="search"] { width: 220px; }
+input:focus, select:focus, button:focus-visible { outline: 3px solid var(--sage-deep); outline-offset: 1px; }
+
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 1rem 0; }
+button {
+  font: inherit; font-weight: 700; padding: 0.6rem 1.1rem; border-radius: 8px; cursor: pointer;
+  background: var(--green); color: #fff; border: 1px solid var(--green);
+}
+button.secondary { background: #fff; color: var(--green); }
+button:hover { filter: brightness(1.08); }
+
+.status { padding: 0.6rem 0.9rem; border-radius: 8px; font-weight: 600; }
+.status.ok { background: var(--sage); color: var(--green); }
+.status.warn { background: #fef3c7; color: var(--amber); }
+.status.bad { background: #fee2e2; color: var(--red); }
+
+/* trend chart */
+.trend { display: flex; gap: 10px; align-items: end; padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.trendbar { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.trendval { font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.trendfill { width: 100%; max-width: 64px; background: var(--green); border-radius: 4px 4px 0 0; }
+.trendbar:last-child .trendfill { background: var(--amber); }
+.trendmo { font-size: 0.85rem; color: var(--muted); }
+
+/* guide page */
+.steps { padding-left: 1.3rem; }
+.steps li { margin: 0.6rem 0; max-width: 72ch; }
+.sources { padding-left: 1.2rem; }
+.sources li { margin: 0.9rem 0; max-width: 78ch; }
+.sources p { margin: 0.15rem 0; }
+.tip { background: var(--sage); border-radius: 10px; padding: 0.2rem 1.1rem 1rem; }
+.tip h2 { border-bottom-color: var(--green); }
+
+footer { border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.2rem 20px 2rem; color: var(--muted); font-size: 0.9rem; }
+footer p { max-width: 78ch; }
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .big { font-size: 1.6rem; }
+  .brand { font-size: 1.4rem; }
+  .masthead nav a { padding: 0.5rem 0.65rem; font-size: 0.9rem; }
+  input[type="search"] { width: 100%; }
+  .filters label { flex: 1 1 100%; }
+  .trendval { font-size: 0.68rem; }
+}
